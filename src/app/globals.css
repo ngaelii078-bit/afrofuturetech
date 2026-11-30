@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/*
+  AfroFutureTech Global. Corporate edition (30 Nov 2026): the whole site follows the home page,
+  which follows the professional-services pattern of KPMG UK's home page. White pages, solid
+  client colours (logo violet #5A2C87, logo pink #EC4D89), real photos, square photo cards,
+  pill buttons. No glass, no blur, no gradients. Every colour, size and duration comes from here.
+*/
+@theme {
+  /* surfaces */
+  --color-paper: #f3effa;          /* pale lilac, for alternating sections */
+  --color-paper-deep: #e6def3;
+  --color-ink: #23123a;            /* text */
+  --color-ink-soft: #57476b;
+  --color-rule: rgb(35 18 58 / 0.12);
+  --color-rule-strong: rgb(35 18 58 / 0.28);
+
+  /* the client's colours (sampled from the logo and both old sites) */
+  --color-violet: #5a2c87;
+  --color-violet-deep: #3f1e60;
+  --color-violet-night: #1e0f33;
+  --color-violet-mid: #7d5aa8;
+  --color-violet-wash: #ece5f6;
+  --color-magenta: #ec4d89;
+  --color-magenta-ink: #b8236a;
+  --color-coral: #fc5d4a;
+  --color-whatsapp: #25d366;      /* WhatsApp's own green, used only on its button */
+
+  /* type */
+  --font-sans: var(--font-urbanist), "Segoe UI", system-ui, sans-serif;
+
+  --text-front: clamp(2.3rem, 3.9vw, 3.6rem);
+  --text-front--line-height: 1.05;
+  --text-front--letter-spacing: -0.025em;
+  --text-display: clamp(2.1rem, 3.6vw, 3.4rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.025em;
+  --text-headline: clamp(1.7rem, 3vw, 2.75rem);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.025em;
+  --text-title: clamp(1.15rem, 1.5vw, 1.4rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-lede: clamp(1.0625rem, 1.4vw, 1.3rem);
+  --text-lede--line-height: 1.5;
+  --text-body: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.12em;
+  --text-clock: clamp(1.6rem, 3vw, 2.5rem);
+  --text-clock--line-height: 1;
+
+  /* shape and motion */
+  --radius-pill: 999px;
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 300ms;
+  --duration-section: 600ms;
+
+  --container-page: 1360px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-magenta-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* the chat box shows focus on its wrapper (border + ring) instead */
+.chat-input:focus-visible {
+  outline: none;
+}
+
+/* ---------- chat panel (the floating buttons themselves are static) ---------- */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-in {
+  transform-origin: 100% 100%;
+  animation: panel-in 0.22s ease-out both;
+}
+
+/* ---------- type roles ---------- */
+/* small uppercase label above a heading ("WHAT WE DO") */
+@utility kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* older name for the same label, kept so every page reads the same */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility link-ink {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--duration-micro) var(--ease-press), color var(--duration-micro) var(--ease-press);
+  &:hover {
+    color: var(--color-magenta-ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- surfaces ---------- */
+/* plain white card with one hairline; the old "glass" name still works */
+@utility card {
+  background: #fff;
+  border: 1px solid var(--color-rule);
+}
+@utility glass {
+  background: #fff;
+  border: 1px solid var(--color-rule);
+}
+
+/* ---------- buttons: solid pills, as on the home page ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: background-color var(--duration-micro) var(--ease-press), color var(--duration-micro) var(--ease-press),
+    border-color var(--duration-micro) var(--ease-press);
+}
+
+@utility btn-violet {
+  background: var(--color-violet);
+  color: #fff;
+  &:hover {
+    background: var(--color-violet-deep);
+  }
+}
+
+@utility btn-magenta {
+  background: var(--color-magenta-ink);
+  color: #fff;
+  &:hover {
+    background: #9c1c59;
+  }
+}
+
+/* white pill with an edge, for white pages */
+@utility btn-line {
+  background: #fff;
+  color: var(--color-ink);
+  border-color: rgb(35 18 58 / 0.22);
+  &:hover {
+    border-color: var(--color-violet);
+    color: var(--color-violet);
+  }
+}
+
+/* white pill for dark panels */
+@utility btn-white {
+  background: #fff;
+  color: var(--color-violet-deep);
+  &:hover {
+    background: var(--color-violet-wash);
+  }
+}
+
+/* outline pill for dark panels */
+@utility btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.7);
+  &:hover {
+    background: #fff;
+    color: var(--color-violet-deep);
+  }
+}
+
+/* ---------- form fields ---------- */
+@utility field {
+  width: 100%;
+  background: #fff;
+  border: 1px solid rgb(35 18 58 / 0.22);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  transition: border-color var(--duration-micro) var(--ease-press);
+  &:focus {
+    outline: none;
+    border-color: var(--color-violet);
+    box-shadow: 0 0 0 3px rgb(90 44 135 / 0.14);
+  }
+  &::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
